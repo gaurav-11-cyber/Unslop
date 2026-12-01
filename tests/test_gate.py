@@ -236,3 +236,10 @@ def test_sbom_command_writes_a_file(tmp_path):
     out = tmp_path / "bom.json"
     r = CliRunner().invoke(main, ["sbom", str(f), "-o", str(out)])
     assert r.exit_code == 0 and len(json.loads(out.read_text())["components"]) == 2
+
+
+def test_fixed_versions_never_show_git_commit_hashes():
+    rec = {"affected": [{"package": {"name": "requests"}, "ranges": [
+        {"type": "GIT", "events": [{"introduced": "0"}, {"fixed": "c45d7c49ea75133e52ab22a8e9e13173938e36ff"}]},
+        {"type": "ECOSYSTEM", "events": [{"introduced": "0"}, {"fixed": "2.20.0"}, {"fixed": "74ea7cf7a6a27a4eeb2ae24e162bcc942a6706d5"}]}]}]}
+    assert vulns._fixed(rec, "requests") == ["2.20.0"]

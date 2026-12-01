@@ -85,7 +85,10 @@ def _fixed(record: dict, package: str) -> list[str]:
         if str((aff.get("package") or {}).get("name", "")).lower() != package.lower():
             continue
         for rng in aff.get("ranges") or []:
-            out += [e["fixed"] for e in rng.get("events") or [] if "fixed" in e]
+            if rng.get("type") == "GIT":                       # commit hashes are not versions a user can install
+                continue
+            out += [e["fixed"] for e in rng.get("events") or []
+                    if "fixed" in e and not re.fullmatch(r"[0-9a-f]{40}", str(e["fixed"]))]
     return list(dict.fromkeys(out))[:3]
 
 
