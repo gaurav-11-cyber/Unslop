@@ -62,6 +62,10 @@ The Action uses `pull_request`, not `pull_request_target`, so code from forks ne
 
 **To make a failed check actually stop merges**, require the Unslop check in your default branch's protection rules (Settings, then Rules). Findings appear in the code scanning tab when the repository is public or has GitHub Advanced Security.
 
+With the check required, a pull request that fails it cannot be merged:
+
+![A pull request with the merge button disabled because the Unslop check failed](docs/images/merge-blocked.png)
+
 ## Policy
 
 Put an `unslop.toml` in the repository root. Every key is optional; these are the defaults:
